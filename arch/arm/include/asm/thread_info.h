@@ -93,7 +93,7 @@ static inline struct thread_info *current_thread_info(void) __attribute_const__;
 
 static inline struct thread_info *current_thread_info(void)
 {
-	register unsigned long __sp asm (\"sp\");
+	register unsigned long __sp asm ("sp");
 	return (struct thread_info *)(__sp & ~(THREAD_SIZE - 1));
 }
 
