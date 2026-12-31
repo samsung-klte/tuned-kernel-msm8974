@@ -29,6 +29,7 @@ static inline void set_my_cpu_offset(unsigned long off)
 
 static inline unsigned long __my_cpu_offset(void)
 {
+	register unsigned long __sp asm (\"sp\");
 	unsigned long off;
 
 	/*
