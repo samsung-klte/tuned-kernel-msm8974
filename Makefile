@@ -159,6 +159,14 @@ VPATH		:= $(srctree)$(if $(KBUILD_EXTMOD),:$(KBUILD_EXTMOD))
 
 export srctree objtree VPATH
 
+# Clang LTO configs require the LLVM compiler and linker even when the caller
+# does not explicitly set LLVM=1.
+ifeq ($(LLVM),)
+ifneq ($(shell grep -s -c '^CONFIG_LTO_CLANG=y' $(objtree)/.config),0)
+LLVM := 1
+endif
+endif
+export LLVM
 
 # SUBARCH tells the usermode build what the underlying arch is.  That is set
 # first, and if a usermode build is happening, the "ARCH=um" on the command
@@ -344,14 +352,15 @@ STRIP		= $(CROSS_COMPILE)strip
 OBJCOPY		= $(CROSS_COMPILE)objcopy
 OBJDUMP		= $(CROSS_COMPILE)objdump
 else
-CC		= clang
-AS		= clang
-LD		= ld.lld
-AR		= llvm-ar
-NM		= llvm-nm
-STRIP		= llvm-strip
-OBJCOPY		= llvm-objcopy
-OBJDUMP		= llvm-objdump
+LLVM_TOOL_DIR	:= $(dir $(HOSTCC))
+CC		= $(if $(wildcard $(LLVM_TOOL_DIR)clang),$(LLVM_TOOL_DIR)clang,clang)
+AS		= $(CC)
+LD		= $(if $(wildcard $(LLVM_TOOL_DIR)ld.lld),$(LLVM_TOOL_DIR)ld.lld,ld.lld)
+AR		= $(if $(wildcard $(LLVM_TOOL_DIR)llvm-ar),$(LLVM_TOOL_DIR)llvm-ar,llvm-ar)
+NM		= $(if $(wildcard $(LLVM_TOOL_DIR)llvm-nm),$(LLVM_TOOL_DIR)llvm-nm,llvm-nm)
+STRIP		= $(if $(wildcard $(LLVM_TOOL_DIR)llvm-strip),$(LLVM_TOOL_DIR)llvm-strip,llvm-strip)
+OBJCOPY		= $(if $(wildcard $(LLVM_TOOL_DIR)llvm-objcopy),$(LLVM_TOOL_DIR)llvm-objcopy,llvm-objcopy)
+OBJDUMP		= $(if $(wildcard $(LLVM_TOOL_DIR)llvm-objdump),$(LLVM_TOOL_DIR)llvm-objdump,llvm-objdump)
 endif
 CPP		= $(CC) -E
 AWK		= awk
