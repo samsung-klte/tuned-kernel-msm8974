@@ -42,10 +42,6 @@ targets := kernel/bounds.s
 # We use internal kbuild rules to avoid the "is up to date" message from make
 kernel/bounds.s: kernel/bounds.c FORCE
 	$(Q)mkdir -p $(dir $@)
-ifeq ($(filter %/asm-offsets.s %/bounds.s,$@),$@)
-c_flags := $(filter-out -flto%,$(c_flags))
-KBUILD_CFLAGS := $(filter-out -flto%,$(KBUILD_CFLAGS))
-endif
 	$(call if_changed_dep,cc_s_c)
 
 $(obj)/$(bounds-file): kernel/bounds.s FORCE
@@ -93,3 +89,6 @@ $(obj)/asm-offsets.s $(obj)/bounds.s kernel/bounds.s: c_flags := $(filter-out -f
 
 $(obj)/asm-offsets.s $(obj)/bounds.s kernel/bounds.s: KBUILD_CFLAGS := $(filter-out -flto%,$(KBUILD_CFLAGS))
 $(obj)/asm-offsets.s $(obj)/bounds.s kernel/bounds.s: c_flags := $(filter-out -flto%,$(c_flags))
+
+$(obj)/asm-offsets.s $(obj)/bounds.s kernel/bounds.s: KBUILD_CFLAGS := $(filter-out -flto%%,$(KBUILD_CFLAGS))
+$(obj)/asm-offsets.s $(obj)/bounds.s kernel/bounds.s: c_flags := $(filter-out -flto%%,$(c_flags))
