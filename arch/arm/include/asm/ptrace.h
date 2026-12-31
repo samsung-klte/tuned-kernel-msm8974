@@ -254,8 +254,6 @@ static inline unsigned long user_stack_pointer(struct pt_regs *regs)
 	return regs->ARM_sp;
 }
 
-register unsigned long current_stack_pointer asm ("sp");
-
 #define current_pt_regs(void) ({				\
 	(struct pt_regs *)((current_stack_pointer | (THREAD_SIZE - 1)) - 7) - 1;	\
 })
