@@ -860,8 +860,10 @@ KBUILD_CFLAGS	+= $(CC_FLAGS_LTO)
 # The functions carry their own target-cpu/features attributes, but the LTO
 # TargetMachine only sees -mllvm options: give it the same CPU and float ABI
 # (the triple is gnueabihf, the kernel is -mfloat-abi=soft)
+ifneq ($(findstring lld,$(notdir $(LD))),)
 LDFLAGS		+= -O3 --lto-O3 -mllvm -mcpu=cortex-a15 -mllvm -float-abi=soft \
 		   -mllvm -arm-global-merge=false $(LLVMPARAMS)
+endif
 export CC_FLAGS_LTO
 endif
 
