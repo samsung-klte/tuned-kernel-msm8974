@@ -84,3 +84,6 @@ missing-syscalls: scripts/checksyscalls.sh $(offsets-file) FORCE
 
 # Keep these two files during make clean
 no-clean-files := $(bounds-file) $(offsets-file)
+
+$(obj)/asm-offsets.s $(obj)/bounds.s: KBUILD_CFLAGS := $(filter-out -flto%,$(KBUILD_CFLAGS))
+$(obj)/asm-offsets.s $(obj)/bounds.s: c_flags := $(filter-out -flto%,$(c_flags))
