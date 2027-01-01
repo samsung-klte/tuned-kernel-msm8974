@@ -26,4 +26,10 @@ else
 	LZMA2OPTS="dict=32MiB"
 fi
 
-exec xz --check=crc32 $BCJ --lzma2="$LZMA2OPTS"
+if [ -x /usr/bin/xz ]; then
+	XZ_BIN=/usr/bin/xz
+else
+	XZ_BIN=xz
+fi
+
+exec "$XZ_BIN" --check=crc32 $BCJ --lzma2="$LZMA2OPTS"
