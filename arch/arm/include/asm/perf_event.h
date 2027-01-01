@@ -38,10 +38,7 @@ armpmu_get_pmu_id(void);
 #define perf_arch_fetch_caller_regs(regs, __ip) { \
 	(regs)->ARM_pc = (__ip); \
 	(regs)->ARM_fp = (unsigned long) __builtin_frame_address(0); \
-	{ \
-		register unsigned long __sp asm ("sp"); \
-		(regs)->ARM_sp = __sp; \
-	} \
+	(regs)->ARM_sp = current_stack_pointer; \
 	(regs)->ARM_cpsr = SVC_MODE; \
 }
 

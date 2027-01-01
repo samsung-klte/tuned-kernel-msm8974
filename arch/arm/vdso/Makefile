@@ -15,6 +15,10 @@ KBUILD_CFLAGS := $(filter-out $(CC_FLAGS_LTO) -pg -Os -funwind-tables \
 ccflags-y := -fPIC -fno-common -fno-builtin -fno-stack-protector \
 	     -fno-unwind-tables -fno-asynchronous-unwind-tables \
 	     -DDISABLE_BRANCH_PROFILING -O2
+ifeq ($(LLVM),1)
+ccflags-y += -mllvm -arm-global-merge=false
+endif
+
 VDSO_LDFLAGS := -shared -nostdlib -Bsymbolic --no-undefined \
 		-soname=linux-vdso.so.1 -z max-page-size=4096 \
 		-z common-page-size=4096 --hash-style=sysv --build-id

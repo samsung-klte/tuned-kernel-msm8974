@@ -4,5 +4,4 @@
 
 hostprogs-y	:= fixdep
 hostprogs-$(CONFIG_BUILD_BIN2C)     += bin2c
-$(obj)/bin2c: $(obj)/fixdep
 always		:= $(hostprogs-y)
