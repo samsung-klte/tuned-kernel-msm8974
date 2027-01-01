@@ -20,4 +20,10 @@ case $SRCARCH in
 	sparc)          BCJ=--sparc ;;
 esac
 
-exec xz --check=crc32 $BCJ --lzma2=$LZMA2OPTS,dict=32MiB
+if [ -n "$LZMA2OPTS" ]; then
+	LZMA2OPTS="$LZMA2OPTS,dict=32MiB"
+else
+	LZMA2OPTS="dict=32MiB"
+fi
+
+exec xz --check=crc32 $BCJ --lzma2="$LZMA2OPTS"
